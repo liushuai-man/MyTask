@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2e16b24f-dac7-414b-897c-af18f15b22c3" name="更改" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Go File" />
+      </list>
+    </option>
+  </component>
+  <component name="GOROOT" url="file://$PROJECT_DIR$/../../../GO" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.2359515315223575" />
+      <entry key="MS500" value="2.362271843402173" />
+      <entry key="S2" value="4.241606456679222" />
+      <entry key="S5" value="5.146403321610074" />
+      <entry key="S10" value="5.541506179830343" />
+      <entry key="S30" value="6.014896838809648" />
+      <entry key="S60" value="7.646749425609964" />
+      <entry key="M2" value="11.46628832267602" />
+      <entry key="M5" value="18.066222574316146" />
+      <entry key="M10" value="22.769340403829784" />
+      <entry key="M15" value="24.9812605285092" />
+      <entry key="M30" value="27.67613890146886" />
+      <entry key="H1" value="29.248570371707668" />
+      <entry key="H2" value="30.10037142408434" />
+      <entry key="H4" value="30.544002389673334" />
+      <entry key="D1" value="30.923123597937" />
+      <entry key="W1" value="30.988995945129588" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.1623037929572223E-117" />
+      <entry key="S5" value="1.8221783060928946E-47" />
+      <entry key="S10" value="5.28573894700398E-24" />
+      <entry key="S30" value="2.658786009583657E-8" />
+      <entry key="S60" value="2.293825333737254E-4" />
+      <entry key="M2" value="0.021390243239712156" />
+      <entry key="M5" value="0.32551041000484804" />
+      <entry key="M10" value="0.8068154229573536" />
+      <entry key="M15" value="1.091911968587186" />
+      <entry key="M30" value="1.47776789690366" />
+      <entry key="H1" value="1.7191646237280844" />
+      <entry key="H2" value="1.854272550323799" />
+      <entry key="H4" value="1.9257581393503713" />
+      <entry key="D1" value="1.9874304880379299" />
+      <entry key="W1" value="1.998199499391551" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2104066301780871" />
+      <entry key="MS500" value="2.328994801874566" />
+      <entry key="S2" value="4.106817971725511" />
+      <entry key="S5" value="5.027487422594939" />
+      <entry key="S10" value="5.463434891379606" />
+      <entry key="S30" value="5.983608495608073" />
+      <entry key="S60" value="7.630485818204352" />
+      <entry key="M2" value="11.478779337607007" />
+      <entry key="M5" value="18.386144865721082" />
+      <entry key="M10" value="23.571833985354676" />
+      <entry key="M15" value="26.06969339151335" />
+      <entry key="M30" value="29.151764192010784" />
+      <entry key="H1" value="30.966537923380415" />
+      <entry key="H2" value="31.954010282708484" />
+      <entry key="H4" value="32.46943438789304" />
+      <entry key="D1" value="32.91049839302114" />
+      <entry key="W1" value="32.98718745506143" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N99HSjiH6N1V7NUlrYVWFcVVH1" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultGoTemplateProperty": "Go File",
+    "Go 构建.go build study/.executor": "Run",
+    "Go 构建.go build study/study.executor": "Run",
+    "Go 构建.study.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.GoLinterPluginOnboardingV2": "true",
+    "RunOnceActivity.GoLinterPluginStorageMigration": "true",
+    "RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.go.analysis.ui.options.defaults": "true",
+    "RunOnceActivity.go.application.removed.from.services": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "deletionFromPopupRequiresConfirmation": "false",
+    "git-widget-placeholder": "main",
+    "go.sdk.automatically.set": "true",
+    "last_opened_file_path": "D:/mycode/studyInMyLife/go",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "go.sdk"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="FILE" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <method v="2" />
+    </configuration>
+    <configuration name="study" type="GoApplicationRunConfiguration" factoryName="Go Application" temporary="true">
+      <module name="go" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="study/study" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/study/main.go" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="GoTestRunConfiguration" factoryName="Go Test">
+      <module name="go" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="DIRECTORY" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Go 构建.study" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-63c95d513abe-57f1b89dcace-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-263.7307.354" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-GO-263.7307.354" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="2e16b24f-dac7-414b-897c-af18f15b22c3" name="更改" comment="" />
+      <created>1796648328097</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796648328097</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoModernizerVersionTracker">
+    <upgrades>
+      <map>
+        <entry key="$PROJECT_DIR$/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1796649444858</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+      </map>
+    </upgrades>
+  </component>
+</project>
