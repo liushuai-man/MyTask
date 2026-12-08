@@ -85,25 +85,8 @@
 
 ## 每日记录模板
 
-```md
-### YYYY-MM-DD ｜ 阶段 X ｜ 知识点
-
-- 问题引入：
-- 核心原理（是什么 / 为什么 / 如何工作 / 解决什么问题 / 与其他技术的联系）：
-- 实践任务与环境（PowerShell / WSL / psql / Docker CLI）：
-- 故障模拟与定位过程：
-- 独立验收：通过 / 未通过
-- 遗留问题：
-```
+见 [`notes/templates/daily.md`](../notes/templates/daily.md)。新笔记按 `notes/stageN-*/YYYY-MM-DD-主题.md` 命名。
 
 ## 每周复盘
 
-```md
-### 第 N 周复盘（YYYY-MM-DD ~ YYYY-MM-DD）
-
-1. 本周学习了什么：
-2. 独立解决了什么问题：
-3. 哪些知识点还不理解：
-4. 哪些内容需要再次实践：
-5. 下周如何调整：
-```
+见 [`notes/templates/weekly.md`](../notes/templates/weekly.md)。
