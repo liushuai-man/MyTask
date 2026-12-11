@@ -76,6 +76,8 @@ func jsonOf(v any) string {
 func growDemo() {
 	var s []int
 	for i := 1; i <= 5; i++ {
+		s = append(s, i)
+		report(i, s)
 		// ✍️ append 一个 i 进去，再 report(i, s)
 
 	}
@@ -89,7 +91,7 @@ func growDemo() {
 func aliasDemo() {
 	s := []int{1, 2, 3}
 	sub := s[1:]
-
+	sub[0] = 99
 	// ✍️ 改 sub 的第 0 个元素
 
 	show("s", s)
@@ -115,7 +117,10 @@ func appendAliasDemo() {
 	show("s", s)
 	show("sub", sub)
 	fmt.Println("—— append 之后 ——")
-
+	sub = append(sub, 7)
+	show("s", s)
+	show("sub", sub)
+	show("s[:4]", s[:4])
 	// ✍️ 3.1 ~ 3.3 在这里写
 }
 
@@ -135,10 +140,12 @@ func passDemo() {
 }
 
 func modifyFirst(s []int) {
-	// ✍️ 把 s 的第 0 个元素改成 9
+	s[0] = 9 // ✍️ 把 s 的第 0 个元素改成 9
+
 }
 
 func appendInside(s []int) {
+	s = append(s, 100)
 	// ✍️ append 一个 100 进去（不用返回值接收，就是想看外面变不变）
 }
 
@@ -154,7 +161,9 @@ func nilVsEmptyDemo() {
 	var a []int
 	b := []int{}
 	c := make([]int, 0)
-
+	fmt.Printf("a: nil=%v len=%d json=%s\n", a == nil, len(a), jsonOf(a))
+	fmt.Printf("b: nil=%v len=%d json=%s\n", b == nil, len(b), jsonOf(b))
+	fmt.Printf("c: nil=%v len=%d json=%s\n", c == nil, len(c), jsonOf(c))
 	// ✍️ 打三行
 	_, _, _ = a, b, c // 占位：保证还没写的时候也能编译，写完可以删
 }
@@ -164,12 +173,14 @@ func nilVsEmptyDemo() {
 // =====================================================================
 
 // ✍️ 1. 实验 1 里，cap 是在哪一步变大的？用一句话说清「什么时候扩容」。
-
+// append 时如果 len + 1 超过了 cap，就会扩容；只要还没顶到 cap，就一直原地写、cap 不变
 // ✍️ 2. 实验 3 里，sub 明明没有扩容，为什么 7 能写进 s 的数组第 4 个位置？
-
+// 因为 sub 和 s 共享同一块底层数组，虽然 sub 的长度没有扩容，但它的容量允许写入到原数组的第 4 个位置，所以 append 写入了 7。
 // ✍️ 3. 实验 4 里，appendInside 里 append 了 100，为什么外面的 s 还是 [9 2]？
 //       （提示：从「切片是拷贝进来的值」和「扩容会换数组」两个角度各写一句）
-
+// 切片是拷贝进来的值，所以 appendInside 中的 s 是原切片的副本，修改不会影响外部的 s。
+// 当 append 导致切片扩容时，它会分配一个新的底层数组，因此外部的 s 仍然指向原来的数组，无法看到 append 的结果。
 // ✍️ 4. 实验 5 里，如果接口返回 nil 切片，前端拿到的 JSON 是什么？这算不算 bug？
-
-// ✍️ 报错原文（哪一步崩了就把终端最后几行抄在这里；没崩就写「无」）：
+// 前端拿到的 JSON 是 null，这不算 bug，因为 nil 切片在 JSON 中被表示为 null，而空切片被表示为 []。
+// ✍️ 5. 报错原文（哪一步崩了就把终端最后几行抄在这里；没崩就写「无」）：
+// 无
