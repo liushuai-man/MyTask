@@ -1,0 +1,28 @@
+### 2026-12-11 ｜ 阶段一 ｜ Defer、Panic、Recover
+
+- 问题引入：线上 Go 服务某个请求踩到空指针，`panic` 直接带走整个进程，退出码 2，其他正在处理的请求全断。两个问题：为什么一个请求的错误能杀掉进程？为什么“用 defer 关闭连接、释放锁”的收尾代码有时根本没生效？
+- 核心原理（是什么 / 为什么 / 如何工作 / 解决什么问题 / 与其他技术的联系）：
+  - **`defer` 登记，不是立即调用**：`defer f(x)` 只是把这次调用记下来，等**当前函数**（写着 defer 的那个函数）即将返回时才执行。触发点有三个：遇到 `return`、函数体自然跑完、函数内发生 `panic`。被登记进去的那个函数自己是否返回，与触发时机无关。
+  - **执行顺序是 LIFO**：最后登记的 `defer` 最先执行。所以“先登记 `close A`”的结果是 A 最后才关，资源释放顺序与打开顺序相反。
+  - **参数在写 defer 那一行就求值（拍照）**：`defer fmt.Println(x)` 里的 `x` 立刻被复制；`defer func(){ fmt.Println(x) }()` 读的是执行时的值。而 `defer fmt.Printf("...%v", time.Since(start))` 这种“把计算写在参数里”的写法，`time.Since` 同样在登记时就算完了。
+  - **命名返回值能被 defer 修改**：`func divide(a, b int) (result int, err error)` 里的 `result`、`err` 就是返回槽位；`return` 之后、真正交还调用者之前，defer 还能改这两个槽位。这就是“panic 转 error”的标准写法。
+  - **`panic` 的作用过程**：当前函数剩余语句立刻停止 → 执行本函数已登记的 defer（LIFO）→ 向上层传播，每层都跑一遍 defer → 无人拦截则打印 panic 内容和调用栈，进程以退出码 2 结束。
+  - **`recover` 只在一种位置有效**：必须由**被 `defer` 延迟执行的那个函数直接调用**。`defer recoverToErr(&err)` 有效（`recoverToErr` 本身是 deferred function）；`defer func(){ recoverToErr(&err) }()` 无效（`recover` 在匿名函数下一层的普通调用里，栈帧已不是 defer 现场，返回 `nil`）。被接住的函数不会从 panic 那一行继续执行，而是直接返回到调用者。
+  - **与 JS / Python 的联系**：JS 的 `try/finally`、Python 的 `with` 是块级“一定执行”；Go 的 `defer` 是**函数级** finally。Go 没有 try/catch，普通业务失败走返回值 `error`，`panic` 只用于“程序已不可信”的场合。
+  - **与接口那一章的连接**：`b.GetBalance()` 解引用 typed nil 触发 panic 时，本层 defer 仍会先执行——panic 不是“跳过 defer 直接死”，而是“先跑完本层 defer，再往上传播”。
+- 实践任务与环境（PowerShell / WSL / psql / Docker CLI）：
+  - 环境：Windows 11 + PowerShell，Go 1.27.1。
+  - 练习一（跟做）：`go/2026-12-10-defer-panic-recover/`，四个步骤分别验证 LIFO、参数求值时机、命名返回值改 err、recover 兜住 panic。运行 `cd D:\mycode\studyInMyLife\go; go run .\2026-12-10-defer-panic-recover\main.go`，首次运行按设计崩溃（步骤 4 的 panic 还没人拦）。
+  - 练习二（独立验收）：`go/2026-12-11-defer-accept/`，四空 `handleResources` / `handle` / `measure` / `right` + 记录区四问，运行 `go run .\2026-12-11-defer-accept\main.go`。
+- 故障模拟与定位过程：
+  - 首次运行练习一，步骤 1 输出 `defer 1 / defer 2 / defer 3`（与预期相反），说明三行是“先登记 3、最后登记 1”；改成登记 1 → 2 → 3 后得到 3 → 2 → 1。
+  - 同一次运行里步骤 3 是 `10 / 2 = 0 , err = <nil>`：`result` 从未赋值，`b == 0` 的判断也没写，所以既没有 panic 也没有 error。
+  - 步骤 4 终端输出 `goroutine 1 [running]:` + `main.safeCall()`（`main.go:151`）+ `main.stageC()` + `main.main()` + `exit status 2`：最上面一帧是罪魁，往下的两帧是被波及的调用链，`exit status 2` 是 Go 运行时的崩溃退出码。根因是 `safeCall` 里没有 defer+recover。
+  - 独立验收里 `measure` 连错两次：先是 `defer fmt.Printf(..., time.Since(start))`（打印时机提前到 `measure` 返回、`Sleep` 之前，且 `time.Since` 在登记时就求值，输出 `耗时 0s`）；再是 `defer func(){ fmt.Printf(...) }()`（换成匿名函数但仍在 `measure` 返回时执行，闭包仍是空的）。最终删掉 `defer`，把 `Printf` 放进 `return` 返回的闭包，输出 `耗时 31.4998ms`。
+- 独立验收：通过（2026-12-11）。五条判定全中：关闭顺序 `close C → close B → close A` 且只用 defer；`handle("bad")` 返回 `处理 "bad" 失败: 下游超时` 且不崩；计时 `31.4998ms` ≥ 30ms；`right` 自己接住 panic（`right 接住: 下游服务挂了`，不是被外层 `try` 兜住）；记录区四问答完，第 3 问最终写成“recover 必须在直接被 defer 的函数里才能捕获 panic，间接调用无法捕获”。
+  - 过程记录：验收 1 第一次写成“登记 close C → close B → close A”且漏了 `close ` 前缀；验收 2、4 一次通过。
+- 遗留问题：
+  - `http.Server` 的 recover 中间件写法（每个请求一个 goroutine，panic 只炸该 goroutine 导致连接断开、进程不一定退出）留到「HTTP Server / Middleware」。
+  - 循环里写 defer 会攒到函数返回才执行、`os.Exit` 跳过所有 defer，只在对话里补充过，未做实验。
+  - panic 转出来的 error 如何用 `%w` 包装、`errors.Is` / `errors.As` 如何判断，留到「错误处理」知识点。
+  - defer 的性能实现（open-coded defers、栈上分配延迟记录）未展开。

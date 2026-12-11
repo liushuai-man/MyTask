@@ -86,6 +86,14 @@ func try(fn func() error) (err error) {
 //	  - 关闭必须用 defer，不许手写三行 close；
 //	  - 预期输出：open A / open B / open C / close C / close B / close A
 func handleResources() {
+
+	fmt.Println("open A")
+	fmt.Println("open B")
+	fmt.Println("open C")
+
+	defer fmt.Println("close A")
+	defer fmt.Println("close B")
+	defer fmt.Println("close C")
 	// ✍️ 在这里写：先打印 open A、open B、open C，并登记三条 defer 打印 close
 
 }
@@ -98,6 +106,18 @@ func handleResources() {
 //	  - 进程不许崩；
 //	  - 提示：fmt.Errorf("处理 %q 失败: %v", req, r)
 func handle(req string) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("处理 %q 失败: %v", req, r)
+		}
+	}()
+
+	if req == "bad" {
+		panic("下游超时")
+	}
+	if req == "ok" {
+		return nil
+	}
 	// ✍️ 在这里写
 
 	return
@@ -110,9 +130,14 @@ func handle(req string) (err error) {
 //	  - start 在 measure 被调用时就记录（不是 stop 时才记录）；
 //	  - 判定：打印出来的耗时 >= 30ms（main 里 Sleep 了 30ms）。
 func measure(name string) (stop func()) {
+	start := time.Now()
+
 	// ✍️ 在这里写：记录 start，返回一个闭包
 
-	return func() {}
+	return func() {
+		fmt.Printf("[%s] 耗时 %v\n", name, time.Since(start))
+
+	}
 }
 
 // 验收 4：写一个 right()，自己把 panic 接住，err = right 接住: 下游服务挂了
@@ -123,9 +148,15 @@ func measure(name string) (stop func()) {
 //	  - panic 的内容固定是 "下游服务挂了"；
 //	  - 预期：right -> right 接住: 下游服务挂了（不是「外层兜住」）
 func right() (err error) {
+
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("right 接住: %v", r)
+		}
+	}()
+	panic("下游服务挂了")
 	// ✍️ 在这里写
 
-	return
 }
 
 // =====================================================================
@@ -133,10 +164,12 @@ func right() (err error) {
 // =====================================================================
 
 // ✍️ 1. 验收 1 里，为什么「先登记 close A」最后才关 A？（一句话）
+// 因为 defer 是后进先出的，所以最后登记的会最先执行。
 
 // ✍️ 2. 验收 3 里，如果把 start := time.Now() 写在返回的闭包里（也就是 stop 被调用时才执行），
 //      打印出来的耗时大概是多少？为什么？
-
+// 大概是 0，因为 start 在 stop 被调用时才记录，所以耗时几乎为零。
 // ✍️ 3. 验收 4 里，caseA 能接住、caseB 接不住，区别到底在哪一行？（两句话）
-
+// caseA 里 defer recoverToErr(&err) 是直接在 caseA 里调用的，而 caseB 里 defer func() { recoverToErr(&err) }() 是在一个匿名函数里调用的。recover 必须在直接被 defer 的函数里才能捕获 panic，间接调用无法捕获。
 // ✍️ 4. 报错原文（哪一步崩了就把终端最后几行抄在这里；没崩就写「无」）：
+// 无
