@@ -34,7 +34,7 @@
 | 指针 | 已掌握 | 2026-12-08 | 取址与解引用、指针接收者、nil 指针与逃逸的关系 |
 | 结构体 | 已掌握 | 2026-12-09 | 值语义与指针接收者、方法、嵌入组合；独立完成 Wallet 验收 |
 | 接口 | 已掌握 | 2026-12-10 | 知识点 1–3（签名集合 / 方法集 / 接口两元组与 typed nil）；独立完成 Shape 练习：`go/study/shape.go`、`go/2026-12-10-interface/` |
-| Defer、Panic、Recover | 未开始 | — | |
+| Defer、Panic、Recover | 待独立验收 | 2026-12-11 | 练习四步全部跑通（`go/2026-12-10-defer-panic-recover/`）：LIFO、参数求值时机、命名返回值改 err、recover 兜 panic；独立验收任务在 `go/2026-12-11-defer-accept/` |
 | Slice、Map 的底层机制 | 未开始 | — | 扩容、哈希冲突、map 非并发安全 |
 | Go 内存管理与垃圾回收基础 | 未开始 | — | |
 

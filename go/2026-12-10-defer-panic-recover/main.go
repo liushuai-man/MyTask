@@ -86,6 +86,9 @@ func main() {
 func runOrderDemo() {
 	fmt.Println("① 函数体开始")
 
+	defer fmt.Println("defer 1")
+	defer fmt.Println("defer 2")
+	defer fmt.Println("defer 3")
 	// ✍️ 在这里写三行 defer，分别打印 "defer 1"、"defer 2"、"defer 3"
 	//    提示：defer fmt.Println("defer 1")
 
@@ -99,12 +102,14 @@ func runOrderDemo() {
 //	  2.2 写一条 defer，用匿名函数（闭包）打印 x，要打印出 2
 func runValueDemo() {
 	x := 1
-
+	defer fmt.Println("参数版 x =", x)
 	// ✍️ 2.1 参数版：把 x 当参数直接传给 Println
 	//    提示：defer fmt.Println("参数版 x =", x)
 
 	x = 2
-
+	defer func() {
+		fmt.Println("闭包版 x =", x)
+	}()
 	// ✍️ 2.2 闭包版：defer func() { ... }()
 	//    提示：里面再调用 fmt.Println("闭包版 x =", x)
 
@@ -116,15 +121,22 @@ func runValueDemo() {
 //	关键：result、err 写在返回值列表里，叫「命名返回值」，
 //	     所以 defer 里的匿名函数可以直接给它们赋值。
 func divide(a, b int) (result int, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("除数不能为 0")
+		}
+	}()
 	// ✍️ 3.1 先写一条 defer：用匿名函数 recover() 拿到非 nil 时，把 err 赋成
 	//        fmt.Errorf("除数不能为 0")
 	//        提示：
 	//          defer func() {
 	//              if r := recover(); r != nil { ... }
 	//          }()
-
+	if b == 0 {
+		panic("除数不能为 0")
+	}
 	// ✍️ 3.2 如果 b == 0，就 panic("除数不能为 0")
-
+	result = a / b
 	// ✍️ 3.3 没有异常时，把结果算出来赋给 result
 
 	return // 这一行别动：命名返回值会自动带出去
@@ -132,6 +144,11 @@ func divide(a, b int) (result int, err error) {
 
 // 步骤 4：panic 已经写在下面了（别删），你负责把它拦住。
 func safeCall() {
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Println("recover 到：", r)
+		}
+	}()
 	// ✍️ 4.1 写一条 defer，用 recover() 拦住 panic，打印 "recover 到：" + panic 的内容
 	//        提示：
 	//          defer func() {
@@ -150,11 +167,11 @@ func safeCall() {
 // =====================================================================
 
 // ✍️ 步骤 1 之前先猜：三条 defer 的打印顺序是
-// 我猜：
+// 我猜：321
 
 // ✍️ 步骤 2 的结论：为什么「参数版」是 1，而「闭包版」是 2？（两句话）
-// 1)
-// 2)
+// 1) 参数版在 defer 语句执行时就确定了变量的值
+// 2) 闭包版在匿名函数执行时才确定变量的值
 
 // ✍️ 报错原文（如果哪一步崩了，把终端里最后几行抄在这里）：
 
